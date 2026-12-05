@@ -1,306 +1,320 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="郑嘉涛（逐梦.）的个人主页 — 来自韩山师范学院，记录生活、分享母校风光与个人成长。" />
-  <title>郑嘉涛 | 个人主页 · 韩山师范学院校长</title>
+  <meta name="description" content="郑嘉涛（逐梦.）的个人主页 — 韩山师范学院学子，记录生活、珍藏母校光影与个人成长。" />
+  <meta name="theme-color" content="#0d0d0f" />
+  <meta property="og:title" content="郑嘉涛 · Zheng Jiatao" />
+  <meta property="og:description" content="保持热爱，奔赴下一场山海。" />
+  <meta property="og:image" content="images/me.jpg" />
+  <title>郑嘉涛 · Zheng Jiatao — 个人主页</title>
   <link rel="icon" type="image/jpeg" href="images/avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // 首屏前应用主题，避免闪烁
+    (function () {
+      document.documentElement.classList.add("js");
+      var t = localStorage.getItem("zjt-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 
 <body>
-  <!-- 顶部导航栏 -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 导航 -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="#home" class="brand">
-        <img src="images/avatar.jpg" alt="郑嘉涛头像" class="brand-avatar" />
-        <div class="brand-text">
-          <span class="brand-name">郑嘉涛</span>
-          <span class="brand-sub">逐梦. · HSNU</span>
-        </div>
+      <a href="#home" class="brand" aria-label="返回首页">
+        <span class="brand-mark">Z<i>.</i></span>
+        <span class="brand-name">郑嘉涛</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="主导航">
-        <a href="#home" class="nav-link active">首页</a>
-        <a href="#about" class="nav-link">关于我</a>
-        <a href="#campus" class="nav-link">母校风光</a>
-        <a href="#contact" class="nav-link">联系我</a>
+        <a href="#about" class="nav-link"><em>01</em>关于</a>
+        <a href="#campus" class="nav-link"><em>02</em>母校</a>
+        <a href="#contact" class="nav-link"><em>03</em>联系</a>
+        <a href="#comments" class="nav-link"><em>04</em>留言</a>
       </nav>
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
-          <span class="theme-icon" id="themeIcon">🌙</span>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
+          </svg>
         </button>
-        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="展开菜单">
-          <span>☰</span>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="展开菜单" aria-expanded="false">
+          <span class="burger"><i></i><i></i></span>
         </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero 首屏区域 -->
+    <!-- Hero -->
     <section class="hero" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="pill-badge">
-            <span class="dot"></span>
-            <span>韩山师范学院 · 逐梦前行</span>
-          </div>
-          <h1 class="hero-title">
-            你好，我是 <span class="accent-text">郑嘉涛</span>
+        <div class="hero-content">
+          <p class="eyebrow reveal"><span class="line"></span>Personal Journal · Chaozhou</p>
+
+          <h1 class="hero-title reveal">
+            <span class="hero-name">郑嘉涛</span>
+            <span class="hero-en">Zheng <em>Jiatao</em></span>
           </h1>
-          <p class="hero-subtitle">
-            网名「逐梦.」，也是一枚热爱生活与海风的「麦乐鸡腿堡」。<br />
-            就读于百年学府<strong>韩山师范学院</strong>，在这里记录个人足迹、珍藏母校光影，也期待与志同道合的朋友交流连接。
+
+          <p class="hero-subtitle reveal">
+            网名「逐梦.」，也是一枚热爱生活与海风的「麦乐鸡腿堡」。
+            就读于百年学府<strong>韩山师范学院</strong>，在这里记录足迹、珍藏母校光影，也期待与志同道合的你相遇。
           </p>
 
-          <div class="hero-cta">
-            <a href="#campus" class="btn btn-primary">浏览母校风光</a>
-            <button type="button" class="btn btn-secondary copy-wechat-btn" data-wechat="z18924755922">
-              复制微信号
-            </button>
+          <div class="hero-cta reveal">
+            <a href="#campus" class="btn btn-primary magnetic">
+              <span>浏览母校风光</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <button type="button" class="btn btn-ghost copy-btn magnetic" data-copy="z18924755922">复制微信号</button>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-value">韩山师范学院</span>
-              <span class="stat-label">母校 · 广东潮州</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-value">逐梦.</span>
-              <span class="stat-label">微信昵称</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-value">冰岛</span>
-              <span class="stat-label">向往坐标</span>
-            </div>
-          </div>
+          <dl class="hero-meta reveal">
+            <div><dt>School</dt><dd>韩山师范学院</dd></div>
+            <div><dt>Alias</dt><dd>逐梦.</dd></div>
+            <div><dt>Dreaming of</dt><dd>冰岛 · Iceland</dd></div>
+          </dl>
         </div>
 
         <div class="hero-visual reveal">
-          <div class="photo-frame" data-lightbox="images/me.jpg" data-caption="郑嘉涛 · 海边落日留影">
-            <img src="images/me.jpg" alt="郑嘉涛海边照片" class="hero-photo" />
-            <div class="photo-overlay">
-              <span>点击查看大图</span>
-            </div>
-          </div>
-          <div class="floating-card">
-            <img src="images/avatar.jpg" alt="头像" class="floating-avatar" />
+          <figure class="portrait" data-lightbox="images/me.jpg" data-caption="郑嘉涛 · 海边落日留影">
+            <img src="images/me.jpg" alt="郑嘉涛海边照片" />
+            <figcaption>
+              <span>N 23°39′ · E 116°37′</span>
+              <span>海边落日</span>
+            </figcaption>
+          </figure>
+          <div class="portrait-badge">
+            <img src="images/avatar.jpg" alt="头像" />
             <div>
-              <div class="floating-title">郑嘉涛 · 逐梦.</div>
-              <div class="floating-desc">保持热爱，奔赴下一场山海</div>
+              <strong>保持热爱</strong>
+              <span>奔赴下一场山海</span>
             </div>
           </div>
+          <span class="vertical-text" aria-hidden="true">逐梦前行 · 二〇二六</span>
         </div>
       </div>
+
+      <a href="#about" class="scroll-hint" aria-label="向下滚动">
+        <span>Scroll</span><i></i>
+      </a>
     </section>
 
-    <!-- 关于我 & 微信名片 -->
-    <section class="section section-alt" id="about">
+    <!-- 滚动关键词 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>韩师学子</span><b>✦</b><span>Dreamer</span><b>✦</b><span>海边落日</span><b>✦</b>
+        <span>麦乐鸡腿堡</span><b>✦</b><span>Keep Growing</span><b>✦</b><span>逐梦.1518</span><b>✦</b>
+        <span>韩师学子</span><b>✦</b><span>Dreamer</span><b>✦</b><span>海边落日</span><b>✦</b>
+        <span>麦乐鸡腿堡</span><b>✦</b><span>Keep Growing</span><b>✦</b><span>逐梦.1518</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- 01 关于 -->
+    <section class="section" id="about">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">ABOUT ME</span>
-          <h2 class="section-title">关于我</h2>
+        <header class="section-head reveal">
+          <span class="section-index">01</span>
+          <div>
+            <p class="section-kicker">About Me</p>
+            <h2 class="section-title">关于我</h2>
+          </div>
           <p class="section-desc">一份简洁的个人档案，也是认识我的第一扇窗口。</p>
-        </div>
+        </header>
 
         <div class="about-grid">
-          <div class="about-info reveal">
-            <div class="info-card">
-              <h3>个人资料</h3>
-              <ul class="profile-list">
-                <li>
-                  <span class="label">姓名</span>
-                  <span class="value">郑嘉涛</span>
-                </li>
-                <li>
-                  <span class="label">母校</span>
-                  <span class="value">韩山师范学院（Hanshan Normal University）</span>
-                </li>
-                <li>
-                  <span class="label">微信昵称</span>
-                  <span class="value">逐梦.</span>
-                </li>
-                <li>
-                  <span class="label">群昵称</span>
-                  <span class="value">麦乐鸡腿堡</span>
-                </li>
-                <li>
-                  <span class="label">微信号</span>
-                  <span class="value mono">z18924755922</span>
-                </li>
-                <li>
-                  <span class="label">视频号</span>
-                  <span class="value">逐梦.1518</span>
-                </li>
-                <li>
-                  <span class="label">微信地区</span>
-                  <span class="value">冰岛</span>
-                </li>
-              </ul>
-            </div>
+          <div class="about-main">
+            <dl class="profile reveal">
+              <div><dt>姓名</dt><dd>郑嘉涛</dd></div>
+              <div><dt>母校</dt><dd>韩山师范学院 <small>Hanshan Normal University</small></dd></div>
+              <div><dt>微信昵称</dt><dd>逐梦.</dd></div>
+              <div><dt>群昵称</dt><dd>麦乐鸡腿堡</dd></div>
+              <div><dt>微信号</dt><dd class="mono">z18924755922</dd></div>
+              <div><dt>视频号</dt><dd>逐梦.1518</dd></div>
+              <div><dt>微信地区</dt><dd>冰岛</dd></div>
+            </dl>
 
-            <div class="info-card motto-card">
-              <h3>我的关键词</h3>
-              <div class="tag-cloud">
-                <span class="tag">韩师学子</span>
-                <span class="tag">逐梦前行</span>
-                <span class="tag">海边落日</span>
-                <span class="tag">麦乐鸡腿堡</span>
-                <span class="tag">持续成长</span>
-                <span class="tag">视频号 · 逐梦.1518</span>
-              </div>
-              <p class="motto-text">
-                “脚踏实地学好每一份本领，心怀远方看遍每一处风景。”
-              </p>
-            </div>
+            <blockquote class="quote reveal">
+              <p>脚踏实地学好每一份本领，<br />心怀远方看遍每一处风景。</p>
+              <cite>— 逐梦.</cite>
+            </blockquote>
+
+            <ul class="tags reveal">
+              <li>韩师学子</li>
+              <li>逐梦前行</li>
+              <li>海边落日</li>
+              <li>麦乐鸡腿堡</li>
+              <li>持续成长</li>
+            </ul>
           </div>
 
-          <div class="wechat-showcase reveal">
-            <div class="phone-mockup">
+          <aside class="about-aside reveal">
+            <div class="phone">
               <div class="phone-notch"></div>
               <div class="phone-screen" data-lightbox="images/wechat.jpg" data-caption="郑嘉涛的微信个人主页">
-                <img src="images/wechat.jpg" alt="郑嘉涛微信主页截图" />
+                <img src="images/wechat.jpg" alt="郑嘉涛微信主页截图" loading="lazy" />
               </div>
             </div>
-            <p class="showcase-hint">点击微信主页截图可放大查看</p>
-          </div>
+            <p class="aside-hint">WeChat Profile · 点击放大</p>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 母校风光：韩山师范学院 -->
-    <section class="section" id="campus">
+    <!-- 02 母校 -->
+    <section class="section section-alt" id="campus">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">ALMA MATER</span>
-          <h2 class="section-title">我的母校 · 韩山师范学院</h2>
+        <header class="section-head reveal">
+          <span class="section-index">02</span>
+          <div>
+            <p class="section-kicker">Alma Mater</p>
+            <h2 class="section-title">韩山师范学院</h2>
+          </div>
           <p class="section-desc">
             坐落于国家历史文化名城广东潮州，依笔架山、临韩江水，承百年师范文脉，秉承「勤教力学，为人师表」校训。
           </p>
-        </div>
+        </header>
 
-        <div class="campus-intro reveal">
-          <div class="campus-badge-item">
-            <strong>1903</strong>
+        <div class="figures reveal">
+          <div class="figure">
+            <strong class="count" data-target="1903">1903</strong>
             <span>肇始惠潮嘉师范学堂</span>
           </div>
-          <div class="campus-badge-item">
-            <strong>潮州 · 韩江畔</strong>
-            <span>岭南文化底蕴深厚</span>
+          <div class="figure">
+            <strong>韩江畔</strong>
+            <span>潮州 · 岭南文化底蕴深厚</span>
           </div>
-          <div class="campus-badge-item">
-            <strong>勤教力学，为人师表</strong>
-            <span>百年韩师校训精神</span>
+          <div class="figure">
+            <strong>勤教力学</strong>
+            <span>为人师表 · 百年校训</span>
           </div>
         </div>
 
-        <div class="gallery-grid">
-          <article class="gallery-card reveal" data-lightbox="images/campus-gate.jpg" data-caption="韩山师范学院 · 校门风光">
-            <div class="gallery-img-wrap">
-              <img src="images/campus-gate.jpg" alt="韩山师范学院校门风光" loading="lazy" />
-              <span class="gallery-zoom">查看大图</span>
-            </div>
-            <div class="gallery-body">
+        <div class="gallery">
+          <article class="shot shot-lg reveal" data-lightbox="images/campus-gate.jpg" data-caption="韩山师范学院 · 校门风光">
+            <img src="images/campus-gate.jpg" alt="韩山师范学院校门风光" loading="lazy" />
+            <div class="shot-info">
+              <span class="shot-no">I</span>
               <h3>韩师校门</h3>
               <p>庄重大气的校园正门，承载着一届又一届韩师学子的青春起点与归属感。</p>
             </div>
           </article>
 
-          <article class="gallery-card reveal" data-lightbox="images/campus-library.jpg"
-            data-caption="韩山师范学院 · 图书馆与中心广场">
-            <div class="gallery-img-wrap">
-              <img src="images/campus-library.jpg" alt="韩山师范学院图书馆" loading="lazy" />
-              <span class="gallery-zoom">查看大图</span>
-            </div>
-            <div class="gallery-body">
+          <article class="shot reveal" data-lightbox="images/campus-library.jpg" data-caption="韩山师范学院 · 图书馆与中心广场">
+            <img src="images/campus-library.jpg" alt="韩山师范学院图书馆" loading="lazy" />
+            <div class="shot-info">
+              <span class="shot-no">II</span>
               <h3>图书馆与广场</h3>
-              <p>绿树掩映下的书香殿堂，是潜心阅读、备考冲刺与沉淀自我的理想角落。</p>
+              <p>绿树掩映下的书香殿堂，潜心阅读与沉淀自我的理想角落。</p>
             </div>
           </article>
 
-          <article class="gallery-card reveal" data-lightbox="images/campus-lake.jpg" data-caption="韩山师范学院 · 校园湖畔与落日林荫">
-            <div class="gallery-img-wrap">
-              <img src="images/campus-lake.jpg" alt="韩山师范学院校园湖畔" loading="lazy" />
-              <span class="gallery-zoom">查看大图</span>
-            </div>
-            <div class="gallery-body">
+          <article class="shot reveal" data-lightbox="images/campus-lake.jpg" data-caption="韩山师范学院 · 校园湖畔与落日林荫">
+            <img src="images/campus-lake.jpg" alt="韩山师范学院校园湖畔" loading="lazy" />
+            <div class="shot-info">
+              <span class="shot-no">III</span>
               <h3>湖畔与林荫道</h3>
-              <p>傍晚微风拂过笔架山麓，夕阳洒在林荫与水面，定格最治愈的校园时光。</p>
+              <p>傍晚微风拂过笔架山麓，定格最治愈的校园时光。</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 联系与社交 -->
-    <section class="section section-alt" id="contact">
+    <!-- 03 联系 -->
+    <section class="section" id="contact">
       <div class="container">
-        <div class="contact-card reveal">
+        <div class="contact reveal">
           <div class="contact-text">
-            <span class="section-tag">CONNECT</span>
-            <h2>很高兴认识你，欢迎交个朋友</h2>
+            <p class="section-kicker"><span class="section-index sm">03</span>Connect</p>
+            <h2 class="contact-title">很高兴认识你，<br /><em>欢迎交个朋友。</em></h2>
             <p>无论是学习交流、校友叙旧，还是分享日常趣事，都可以通过微信或视频号找到我。</p>
           </div>
 
-          <div class="contact-methods">
-            <div class="method-box">
-              <span class="method-label">微信号</span>
-              <strong class="method-value mono">z18924755922</strong>
-              <button type="button" class="btn btn-primary btn-sm copy-wechat-btn" data-wechat="z18924755922">
-                一键复制
+          <ul class="contact-list">
+            <li>
+              <span class="c-label">微信号 · WeChat</span>
+              <strong class="c-value mono">z18924755922</strong>
+              <button type="button" class="c-btn copy-btn" data-copy="z18924755922" aria-label="复制微信号">
+                复制
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>
               </button>
-            </div>
-            <div class="method-box">
-              <span class="method-label">微信视频号</span>
-              <strong class="method-value">逐梦.1518</strong>
-              <button type="button" class="btn btn-secondary btn-sm copy-wechat-btn" data-wechat="逐梦.1518">
-                复制名称
+            </li>
+            <li>
+              <span class="c-label">视频号 · Channels</span>
+              <strong class="c-value">逐梦.1518</strong>
+              <button type="button" class="c-btn copy-btn" data-copy="逐梦.1518" aria-label="复制视频号">
+                复制
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>
               </button>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- 04 留言 -->
+    <section class="section section-alt" id="comments">
+      <div class="container narrow">
+        <header class="section-head reveal">
+          <span class="section-index">04</span>
+          <div>
+            <p class="section-kicker">Guestbook</p>
+            <h2 class="section-title">留言板</h2>
+          </div>
+          <p class="section-desc">路过的朋友，留下一句话吧。</p>
+        </header>
+        <div id="waline" class="reveal"></div>
       </div>
     </section>
   </main>
 
-  <!-- 页脚 -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="currentYear">2026</span> 郑嘉涛（逐梦.） · 韩山师范学院</p>
-      <a href="#home" class="back-top-link">返回顶部 ↑</a>
+      <div class="footer-brand">
+        <span class="brand-mark">Z<i>.</i></span>
+        <p>© <span id="currentYear">2026</span> 郑嘉涛 · 逐梦. — 韩山师范学院</p>
+      </div>
+      <a href="#home" class="back-top">返回顶部 <span>↑</span></a>
     </div>
   </footer>
 
-  <!-- 图片灯箱 Lightbox -->
+  <!-- 灯箱 -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="图片预览">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">×</button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张">‹</button>
-    <figure class="lightbox-content">
+    <button class="lb-btn lb-close" id="lightboxClose" type="button" aria-label="关闭预览">✕</button>
+    <button class="lb-btn lb-prev" id="lightboxPrev" type="button" aria-label="上一张">←</button>
+    <figure class="lb-content">
       <img src="" alt="" id="lightboxImg" />
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
-    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="下一张">›</button>
+    <button class="lb-btn lb-next" id="lightboxNext" type="button" aria-label="下一张">→</button>
   </div>
 
-  <!-- 轻提示 Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 
-  <!-- 引入 Waline 样式 -->
+  <!-- Waline 评论 -->
   <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
-
-  <!-- 评论区容器 -->
-  <div class="container" style="margin-top: 2rem; margin-bottom: 3rem;">
-    <div id="waline"></div>
-  </div>
-
   <script type="module">
     import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
 
@@ -308,7 +322,8 @@
       el: '#waline',
       serverURL: 'https://waline-seven-livid.vercel.app',
       login: 'enable',
-    })
+      dark: 'html[data-theme="dark"]',
+    });
   </script>
 </body>
 
