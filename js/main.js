@@ -150,51 +150,169 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
-  /* 8. 留言墙（保存在本机浏览器） */
-  var form = document.querySelector(".guest-form");
-  var wall = document.querySelector(".notes-wall");
-  if (form && wall) {
-    var KEY = "zgs-guestbook";
-    var emptyTip = document.querySelector(".empty-tip");
-    var load = function () {
-      try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+  /* 8. 免登录留言板（云端优先，离线自动切换本机预览） */
+  var guestBoxes = document.querySelectorAll(".guest-box");
+  if (guestBoxes.length) {
+    var LOCAL_KEY = "zgs-guestbook";
+    var formatTime = function (val) {
+      var d = typeof val === "number" ? new Date(val) : new Date(String(val || "").replace(/-/g, "/"));
+      if (isNaN(d.getTime())) return String(val || "");
+      return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0") + " " +
+        String(d.getHours()).padStart(2, "0") + ":" +
+        String(d.getMinutes()).padStart(2, "0");
     };
-    var render = function () {
-      var list = load();
-      wall.innerHTML = "";
-      list.slice().reverse().forEach(function (item) {
-        var card = document.createElement("article");
-        card.className = "note-card";
-        var p = document.createElement("p");
-        p.textContent = item.msg;
-        var foot = document.createElement("footer");
-        var who = document.createElement("span");
-        who.textContent = "— " + item.name;
-        var when = document.createElement("span");
-        when.textContent = item.time;
-        foot.appendChild(who);
-        foot.appendChild(when);
-        card.appendChild(p);
-        card.appendChild(foot);
-        wall.appendChild(card);
+    var loadLocal = function () {
+      try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || []; } catch (e) { return []; }
+    };
+    var saveLocal = function (list) {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(list.slice(-30))); } catch (e) { /* ignore */ }
+    };
+    var fetchWithTimeout = function (url, opts, ms) {
+      if (typeof AbortController === "undefined") return fetch(url, opts);
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, ms || 3000);
+      var nextOpts = Object.assign({}, opts, { signal: ctrl.signal });
+      return fetch(url, nextOpts).finally(function () { clearTimeout(timer); });
+    };
+
+    guestBoxes.forEach(function (box) {
+      var form = box.querySelector(".guest-form");
+      var wall = box.querySelector(".notes-wall");
+      if (!form || !wall) return;
+      var emptyTip = box.querySelector(".empty-tip");
+      var countEl = box.querySelector(".comment-count");
+      var statusEl = box.querySelector(".comment-status");
+      var submitBtn = form.querySelector("button[type=submit]");
+      var api = form.getAttribute("data-api") || "";
+      var page = form.getAttribute("data-page") || "guestbook";
+      var canUseRemote = Boolean(api) && location.protocol !== "file:";
+      var mode = "local";
+
+      var setStatus = function (text) {
+        if (statusEl) statusEl.textContent = text;
+      };
+      var renderList = function (items, alreadyDesc) {
+        wall.innerHTML = "";
+        var ordered = alreadyDesc ? items : items.slice().reverse();
+        ordered.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "note-card";
+          var p = document.createElement("p");
+          p.textContent = item.content || item.msg || "";
+          var foot = document.createElement("footer");
+          var who = document.createElement("span");
+          who.textContent = "— " + (item.nickname || item.name || "匿名同学");
+          var when = document.createElement("span");
+          when.textContent = item.created_at ? formatTime(item.created_at) : (item.time || "");
+          foot.appendChild(who);
+          foot.appendChild(when);
+          card.appendChild(p);
+          card.appendChild(foot);
+          wall.appendChild(card);
+        });
+        if (countEl) countEl.textContent = ordered.length + " 条留言";
+        if (emptyTip) emptyTip.style.display = ordered.length ? "none" : "block";
+      };
+
+      var loadCloud = function () {
+        var url = api + "?page=" + encodeURIComponent(page) + "&limit=50";
+        return fetchWithTimeout(url, { method: "GET" }, 3000)
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !data.ok || !Array.isArray(data.items)) throw new Error("bad payload");
+            mode = "cloud";
+            setStatus("免登录 · 国内云端同步");
+            renderList(data.items, true);
+          });
+      };
+
+      var fallbackLocal = function (label) {
+        mode = "local";
+        setStatus(label || "免登录 · 留言墙");
+        renderList(loadLocal(), false);
+      };
+
+      if (canUseRemote) {
+        loadCloud().catch(function () { fallbackLocal("免登录 · 留言墙"); });
+      } else {
+        fallbackLocal("免登录 · 本地预览");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nameInput = form.querySelector("[name=name]");
+        var emailInput = form.querySelector("[name=email]");
+        var msgInput = form.querySelector("[name=msg]");
+        var hpInput = form.querySelector("[name=website]");
+        var nickname = (nameInput ? nameInput.value.trim() : "") || "匿名同学";
+        var email = emailInput ? emailInput.value.trim() : "";
+        var content = msgInput ? msgInput.value.trim() : "";
+        var website = hpInput ? hpInput.value.trim() : "";
+
+        if (!content) {
+          showToast("先写点什么再发表吧～");
+          if (msgInput) msgInput.focus();
+          return;
+        }
+        if (submitBtn) submitBtn.disabled = true;
+
+        var saveAndRenderLocal = function (msg) {
+          var d = new Date();
+          var time = formatTime(d.getTime());
+          var list = loadLocal();
+          list.push({ name: nickname.slice(0, 24), msg: content.slice(0, 300), time: time });
+          saveLocal(list);
+          form.reset();
+          renderList(list, false);
+          showToast(msg || "留言已贴上墙 ✦");
+        };
+
+        if (canUseRemote && mode === "cloud") {
+          fetchWithTimeout(api, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              page: page,
+              nickname: nickname.slice(0, 24),
+              email: email.slice(0, 80),
+              content: content.slice(0, 300),
+              website: website
+            })
+          }, 5000)
+            .then(function (res) {
+              return res.json().catch(function () { return {}; }).then(function (data) {
+                return { status: res.status, ok: res.ok, data: data };
+              });
+            })
+            .then(function (r) {
+              if (r.ok && r.data && r.data.ok) {
+                form.reset();
+                showToast("留言发表成功 ✦");
+                return loadCloud().catch(function () {});
+              }
+              if (r.status === 400 || r.status === 429 || r.status === 413) {
+                showToast((r.data && r.data.error) || "留言未能提交，请稍后再试");
+                return;
+              }
+              saveAndRenderLocal("留言已贴上墙 ✦");
+            })
+            .catch(function () {
+              saveAndRenderLocal("当前离线，留言已保存在本机 ✦");
+            })
+            .finally(function () {
+              if (submitBtn) submitBtn.disabled = false;
+            });
+        } else {
+          saveAndRenderLocal("留言已贴上墙 ✦");
+          if (submitBtn) submitBtn.disabled = false;
+        }
       });
-      if (emptyTip) emptyTip.style.display = list.length ? "none" : "block";
-    };
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = form.querySelector("[name=name]").value.trim() || "匿名同学";
-      var msg = form.querySelector("[name=msg]").value.trim();
-      if (!msg) { showToast("先写点什么再贴上去吧～"); return; }
-      var d = new Date();
-      var time = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-      var list = load();
-      list.push({ name: name.slice(0, 20), msg: msg.slice(0, 200), time: time });
-      localStorage.setItem(KEY, JSON.stringify(list.slice(-30)));
-      form.reset();
-      render();
-      showToast("留言已贴上墙 ✦");
     });
-    render();
   }
 
   /* 9. 页脚年份 */
