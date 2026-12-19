@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="郑耿胜的计算机网络学习笔记。" />
+  <meta name="author" content="郑耿胜" />
+  <meta name="theme-color" content="#0a0d22" />
+  <title>计算机网络 · 学习笔记 · 学号待补充 · 郑耿胜的个人网站</title>
+  <link rel="icon" type="image/jpeg" href="../../images/avatar.jpg" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../../index.html" class="brand" aria-label="返回首页">
+        <span class="brand-logo">Z</span>
+        <span>郑耿胜<small>学号待补充</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../pages/about.html">关于我</a>
+        <a href="../../pages/school.html">我的学校</a>
+        <a href="../../pages/major.html" class="active" aria-current="page">我的专业</a>
+        <a href="../../pages/gallery.html">校园影像</a>
+        <a href="../../pages/plan.html">成长规划</a>
+        <a href="../../pages/contact.html">联系我</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-label="展开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="../../images/campus-night.jpg" alt="" /></div>
+      <div class="container">
+        <nav class="breadcrumb reveal" aria-label="当前位置">
+          <a href="../../index.html">首页</a>
+          <span class="sep">/</span>
+          <a href="../major.html">我的专业</a>
+          <span class="sep">/</span>
+          <span aria-current="page">计算机网络</span>
+        </nav>
+        <h1 class="page-title reveal d1">计算机网络<span class="en">Computer Networks</span></h1>
+        <p class="page-intro reveal d2">理解数据在网络中如何旅行，是一切云服务的基础。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <article class="panel reveal">
+          <h2 class="panel-title">网络是怎么工作的？</h2>
+          <p>当我在浏览器里打开一个网页时，数据会被拆成一个个小包，经过网卡、交换机、路由器，跨越城市甚至国家，最后在对方服务器上重新组装。这一切都遵循着一套共同的规则——<strong>网络协议</strong>。</p>
+        </article>
+
+        <article class="panel reveal">
+          <h2 class="panel-title">TCP/IP 四层模型</h2>
+          <div class="table-wrap">
+            <table class="info-table">
+              <thead><tr><th>层次</th><th>作用</th><th>常见协议</th></tr></thead>
+              <tbody>
+                <tr><td>应用层</td><td>为应用程序提供服务</td><td>HTTP、HTTPS、DNS、SSH</td></tr>
+                <tr><td>传输层</td><td>端到端可靠 / 快速传输</td><td>TCP、UDP</td></tr>
+                <tr><td>网络层</td><td>寻址与路由选择</td><td>IP、ICMP</td></tr>
+                <tr><td>网络接口层</td><td>在物理链路上收发数据</td><td>以太网、Wi-Fi</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <h2 class="panel-title">必记的常见端口</h2>
+          <div class="table-wrap">
+            <table class="info-table">
+              <thead><tr><th>端口</th><th>服务</th><th>用途</th></tr></thead>
+              <tbody>
+                <tr><td><code>22</code></td><td>SSH</td><td>远程登录 Linux 服务器</td></tr>
+                <tr><td><code>53</code></td><td>DNS</td><td>把域名解析成 IP 地址</td></tr>
+                <tr><td><code>80</code></td><td>HTTP</td><td>普通网页访问</td></tr>
+                <tr><td><code>443</code></td><td>HTTPS</td><td>加密的网页访问</td></tr>
+                <tr><td><code>3306</code></td><td>MySQL</td><td>数据库连接</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note"><b>举个例子：</b>IP 地址 <span class="mono">192.168.1.0/24</span> 表示前 24 位是网络号，这个网段可以容纳 <b>254</b> 台主机（去掉网络地址和广播地址）。推荐延伸阅读：<a href="https://developer.mozilla.org/zh-CN/docs/Web/HTTP" target="_blank" rel="noopener noreferrer">MDN HTTP 文档 ↗</a>。</p>
+        </article>
+
+        <article class="panel reveal">
+          <h2 class="panel-title">网络排查小工具</h2>
+<div class="code"><span class="c"># 测试网络是否连通</span>
+<span class="p">&gt; </span><span class="k">ping</span> www.qypt.com.cn
+<span class="c"># 查看本机 IP 配置（Windows）</span>
+<span class="p">&gt; </span><span class="k">ipconfig</span>
+<span class="c"># 追踪数据包经过的路由</span>
+<span class="p">&gt; </span><span class="k">tracert</span> github.com
+<span class="c"># 查询域名对应的 IP</span>
+<span class="p">&gt; </span><span class="k">nslookup</span> github.com</div>
+        </article>
+
+        <nav class="pager" aria-label="页面翻页">
+          <a class="prev" href="linux.html"><small>← 上一页</small><strong>Linux 系统基础</strong></a>
+          <a class="home" href="../major.html"><small>BACK</small><strong>返回 我的专业</strong></a>
+          <a class="next" href="cloud.html"><small>下一页 →</small><strong>云平台与容器</strong></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../../index.html" class="brand">
+            <span class="brand-logo">Z</span>
+            <span>郑耿胜<small>Zheng Gengsheng</small></span>
+          </a>
+          <p style="margin-top:16px">向云而行，向上生长。<br />清远职业技术学院 · 信息技术与创意设计学院<br />2025级云计算技术应用2班 · 学号 <span class="mono">学号待补充</span></p>
+        </div>
+        <div>
+          <h4>站点导航</h4>
+          <ul>
+          <li><a href="../../index.html">首页</a></li>
+          <li><a href="../../pages/about.html">关于我</a></li>
+          <li><a href="../../pages/school.html">我的学校</a></li>
+          <li><a href="../../pages/major.html">我的专业</a></li>
+          <li><a href="../../pages/gallery.html">校园影像</a></li>
+          <li><a href="../../pages/plan.html">成长规划</a></li>
+          <li><a href="../../pages/contact.html">联系我</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>相关链接</h4>
+          <ul>
+            <li><a href="https://www.qypt.com.cn" target="_blank" rel="noopener noreferrer">清远职业技术学院官网 ↗</a></li>
+            <li><a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a></li>
+            <li><a href="../../pages/major.html">云计算学习笔记</a></li>
+            <li><a href="../../pages/contact.html">微信：ill-person</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2025</span> 郑耿胜 · 个人网站作品</span>
+        <span>Designed &amp; Built by 郑耿胜 · 纯 HTML / CSS / JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <div class="lightbox" aria-hidden="true" role="dialog" aria-label="图片预览">
+    <button class="lb-close" type="button" aria-label="关闭预览">✕</button>
+    <figure>
+      <img src="../../images/school.jpg" alt="" />
+      <figcaption></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../js/main.js"></script>
+</body>
+
+</html>
