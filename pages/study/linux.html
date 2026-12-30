@@ -1,149 +1,282 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root="../..">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="郑耿胜的Linux 系统基础学习笔记。" />
+  <meta name="description" content="郑耿胜的 Linux 系统基础学习笔记：常用命令速查、权限管理与目录实操 —— 站点 25510206030245。" />
   <meta name="author" content="郑耿胜" />
-  <meta name="theme-color" content="#0a0d22" />
-  <title>Linux 系统基础 · 学习笔记 · 25510206030245 · 郑耿胜的个人网站</title>
-  <link rel="icon" type="image/jpeg" href="../../images/avatar.jpg" />
+  <meta name="application-name" content="25510206030245" />
+  <meta name="theme-color" content="#eef3fb" />
+  <title>Linux 系统基础 · 学习笔记 · 25510206030245 · 郑耿胜的云端小站</title>
+  <link rel="icon" type="image/png" href="../../images/crest.png" />
   <link rel="stylesheet" href="../../css/style.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        if (localStorage.getItem("fuwari-theme") === "dark") d.classList.add("dark");
+        var h = localStorage.getItem("fuwari-hue");
+        if (h !== null && !isNaN(Number(h))) d.style.setProperty("--hue", String(Number(h)));
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
-<body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="../../index.html" class="brand" aria-label="返回首页">
-        <span class="brand-logo">Z</span>
-        <span>郑耿胜<small>25510206030245</small></span>
+<body class="is-sub">
+  <header id="top-row">
+    <div id="navbar" class="card-base nav-shell onload-animation">
+      <a href="../../index.html" class="nav-brand btn-plain scale-animation" aria-label="返回首页">
+        <span class="brand-home-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7H7z"/></svg>
+        </span>
+        <span>
+          <b class="brand-id mono">25510206030245</b>
+          <small class="brand-sub">郑耿胜 · 云计算2班</small>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="../../index.html">首页</a>
-        <a href="../../pages/about.html">关于我</a>
-        <a href="../../pages/school.html">我的学校</a>
-        <a href="../../pages/major.html" class="active" aria-current="page">我的专业</a>
-        <a href="../../pages/gallery.html">校园影像</a>
-        <a href="../../pages/plan.html">成长规划</a>
-        <a href="../../pages/contact.html">联系我</a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="../../index.html" class="btn-plain scale-animation">首页</a>
+        <a href="../about.html" class="btn-plain scale-animation">关于我</a>
+        <a href="../school.html" class="btn-plain scale-animation">我的学校</a>
+        <a href="../major.html" class="btn-plain scale-animation active" aria-current="page">我的专业</a>
+        <a href="../gallery.html" class="btn-plain scale-animation">动漫与光影</a>
+        <a href="../plan.html" class="btn-plain scale-animation">成长规划</a>
+        <a href="../game.html" class="btn-plain scale-animation">云端小游戏</a>
+        <a href="../contact.html" class="btn-plain scale-animation">联系我</a>
       </nav>
-      <button class="menu-btn" type="button" aria-label="展开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+
+      <div class="nav-actions">
+        <button id="search-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="站内搜索" aria-expanded="false" aria-controls="search-panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button id="display-settings-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="主题色彩设置" aria-expanded="false" aria-controls="display-setting">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="9.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="14" r="1.2" fill="currentColor"/><path d="M14.5 14.5c1.5 0 2.5 1 2.5 2.2"/></svg>
+        </button>
+        <button id="scheme-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="切换浅色与深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button id="nav-menu-switch" class="icon-btn menu-btn btn-plain scale-animation" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="display-setting" class="float-panel float-panel-closed" role="dialog" aria-label="Fuwari 主题色与动效设置">
+      <div class="ds-head">
+        <span>主题色彩 · OKLCH</span>
+        <button id="hue-reset" class="ds-reset" type="button" title="重置为默认晴空蓝 (250)" aria-label="重置主题色">↺</button>
+        <span id="hueValue" class="ds-badge mono">250</span>
+      </div>
+      <input id="colorSlider" type="range" min="0" max="360" step="5" value="250" aria-label="调整 OKLCH 主题色相" />
+      <div class="ds-presets" aria-label="主题色快捷预设">
+        <button type="button" class="chip btn-regular" data-hue="250">晴空蓝</button>
+        <button type="button" class="chip btn-regular" data-hue="345">樱花粉</button>
+        <button type="button" class="chip btn-regular" data-hue="175">薄荷青</button>
+        <button type="button" class="chip btn-regular" data-hue="285">星云紫</button>
+        <button type="button" class="chip btn-regular" data-hue="35">暮光橙</button>
+      </div>
+      <label class="ds-toggle-row" for="particles-toggle">
+        <span>晴空光尘与花瓣动效</span>
+        <input id="particles-toggle" type="checkbox" checked />
+      </label>
+    </div>
+
+    <div id="search-panel" class="float-panel float-panel-closed" role="dialog" aria-label="站内快速检索">
+      <input id="search-input" type="search" placeholder="搜索 Linux、Docker、游戏、成长规划..." autocomplete="off" aria-label="输入关键词搜索全站" />
+      <div id="search-results" class="search-results" aria-live="polite"></div>
     </div>
   </header>
-  <main>
-    <section class="page-hero">
-      <div class="page-hero-bg"><img src="../../images/campus-night.jpg" alt="" /></div>
-      <div class="container">
-        <nav class="breadcrumb reveal" aria-label="当前位置">
+
+  <section id="banner-wrapper" aria-label="页面横幅">
+    <img id="banner-img" src="../../images/bannersub.png" alt="晴空玻璃书廊与云海横幅插画" />
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+    <div class="banner-overlay">
+      <div class="banner-inner onload-animation">
+        <nav class="breadcrumb" aria-label="当前位置">
           <a href="../../index.html">首页</a>
           <span class="sep">/</span>
           <a href="../major.html">我的专业</a>
           <span class="sep">/</span>
           <span aria-current="page">Linux 系统基础</span>
         </nav>
-        <h1 class="page-title reveal d1">Linux 系统基础<span class="en">Linux Fundamentals</span></h1>
-        <p class="page-intro reveal d2">从黑色终端窗口开始，学会和服务器“对话”。</p>
+        <h1 class="banner-title">Linux 系统基础</h1>
+        <p class="banner-sub">Linux Fundamentals · 从黑色终端窗口开始，学会和云服务器高效对话</p>
       </div>
-    </section>
+    </div>
+    <span id="banner-credit">Fuwari Sky · Layer 3 Note</span>
+  </section>
 
-    <section class="section">
-      <div class="container narrow">
-        <article class="panel reveal">
-          <h2 class="panel-title">为什么要学 Linux？</h2>
-          <p>全世界绝大多数的服务器、云主机都运行着 <strong>Linux</strong>。作为云计算专业的学生，Linux 就像是我们的“母语”——不会它，就没法和服务器好好对话。</p>
-          <p>Linux 主要通过<strong>命令行</strong>来操作：看起来只是一行行文字，其实效率非常高，熟练之后会爱上这种感觉。</p>
+  <div id="main-grid-wrapper">
+    <div id="main-grid">
+      <aside id="sidebar" aria-label="侧边信息栏">
+        <div class="card-base profile-card onload-animation">
+          <a href="../about.html" class="profile-emblem-wrap" aria-label="查看站长郑耿胜简介">
+            <img class="profile-avatar" src="../../images/crest.png" alt="站点 25510206030245 云计算几何徽章（非人物形象）" />
+          </a>
+          <div class="profile-name">郑耿胜</div>
+          <div class="profile-bar" aria-hidden="true"></div>
+          <p class="profile-bio">向云而行，向上生长。</p>
+          <dl class="profile-meta">
+            <div><dt>学号</dt><dd class="mono">25510206030245</dd></div>
+            <div><dt>学校</dt><dd>清远职业技术学院</dd></div>
+            <div><dt>学院</dt><dd>信息创意设计学院</dd></div>
+            <div><dt>班级</dt><dd>云计算2班</dd></div>
+          </dl>
+          <div class="profile-stats" aria-label="站点结构统计">
+            <div><strong>3 层</strong><span>页面深度</span></div>
+            <div><strong>10 页</strong><span>子页内容</span></div>
+            <div><strong>1 款</strong><span>云端游戏</span></div>
+          </div>
+          <div class="profile-links">
+            <a href="../game.html" class="btn-regular scale-animation">🎮 游戏</a>
+            <a href="../contact.html" class="btn-regular scale-animation">💬 联系</a>
+            <a href="https://github.com/johndoe2026310-eng/my_page" class="btn-regular scale-animation" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div id="sidebar-sticky">
+          <section class="card-base widget-card onload-animation" aria-label="站点分类">
+            <h2 class="widget-title">站点分类</h2>
+            <ul class="cat-list">
+              <li><a href="../about.html" class="btn-plain"><span>校园与个人</span><span class="badge-count">3</span></a></li>
+              <li><a href="../major.html" class="btn-plain"><span>云计算笔记</span><span class="badge-count">4</span></a></li>
+              <li><a href="../gallery.html" class="btn-plain"><span>光影与规划</span><span class="badge-count">2</span></a></li>
+              <li><a href="../game.html" class="btn-plain"><span>互动与游戏</span><span class="badge-count">2</span></a></li>
+            </ul>
+          </section>
+
+          <section class="card-base widget-card mascot-widget onload-animation" id="mascot-widget" aria-label="站点导览精灵插画">
+            <div class="mascot-head">
+              <h2 class="widget-title">云端导览精灵</h2>
+              <span class="mascot-tag">站点插画</span>
+            </div>
+            <div class="mascot-stage">
+              <img class="mascot-img" src="../../images/animeguide.png" alt="云端导览精灵站点插画（非站长本人形象）" loading="lazy" />
+            </div>
+            <p class="mascot-caption">云端导览精灵 · 站点插画（非站长本人形象）</p>
+            <p id="mascot-bubble" class="mascot-bubble">Linux 终端里记得善用 Tab 键自动补全命令和路径，既提速又能减少拼写错误哦！</p>
+            <button id="mascot-next" class="mascot-btn btn-regular" type="button">换一条小贴士 ✦</button>
+          </section>
+
+          <section class="card-base widget-card onload-animation" aria-label="技能标签云">
+            <h2 class="widget-title">技能标签</h2>
+            <div class="tag-cloud">
+              <a href="linux.html" class="tag-pill btn-regular">Linux</a>
+              <a href="network.html" class="tag-pill btn-regular">TCP/IP</a>
+              <a href="cloud.html" class="tag-pill btn-regular">Docker</a>
+              <a href="cloud.html" class="tag-pill btn-regular">云计算</a>
+              <a href="../major.html" class="tag-pill btn-regular">Python</a>
+              <a href="../major.html" class="tag-pill btn-regular">MySQL</a>
+              <a href="../gallery.html" class="tag-pill btn-regular">OKLCH</a>
+              <a href="../game.html" class="tag-pill btn-regular">Canvas</a>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <main id="content-wrapper">
+        <article class="card-base fuwari-card reveal">
+          <h2 class="section-heading">为什么要学 Linux？</h2>
+          <p>全世界绝大多数的服务器、云主机与容器宿主机都运行着 <strong>Linux</strong>。作为云计算技术应用专业的学生，Linux 就像是我们的“母语”——掌握它，才能真正和云端服务器自由对话。</p>
+          <p>Linux 主要通过<strong>命令行（CLI）</strong>来操作：看起来只是一行行简洁的文字，但配合管道与脚本之后，批处理效率远超图形界面，熟练之后会爱上这种掌控感。</p>
+
+          <div class="admonition admonition-note">
+            <p class="admonition-title">🐧 权限口诀速记</p>
+            <p>文件权限由读（<span class="mono">r = 4</span>）、写（<span class="mono">w = 2</span>）、执行（<span class="mono">x = 1</span>）三位相加表示。例如 <code class="mono">chmod 755 run.sh</code> 代表拥有者 <span class="mono">rwx</span>，同组及其他用户 <span class="mono">r-x</span>。</p>
+          </div>
         </article>
 
-        <article class="panel reveal">
-          <h2 class="panel-title">常用命令速查表</h2>
+        <article class="card-base fuwari-card reveal">
+          <h2 class="section-heading">常用命令速查表</h2>
           <div class="table-wrap">
             <table class="info-table">
-              <thead><tr><th>命令</th><th>作用</th><th>示例</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>命令</th>
+                  <th>作用说明</th>
+                  <th>常用示例</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td><code>pwd</code></td><td>显示当前所在目录</td><td><code>pwd</code></td></tr>
-                <tr><td><code>ls</code></td><td>列出目录内容</td><td><code>ls -l /home</code></td></tr>
-                <tr><td><code>cd</code></td><td>切换目录</td><td><code>cd /var/log</code></td></tr>
-                <tr><td><code>mkdir</code></td><td>新建目录</td><td><code>mkdir -p web/css</code></td></tr>
-                <tr><td><code>cp / mv</code></td><td>复制 / 移动或重命名</td><td><code>cp a.txt b.txt</code></td></tr>
-                <tr><td><code>cat</code></td><td>查看文件内容</td><td><code>cat /etc/os-release</code></td></tr>
-                <tr><td><code>chmod</code></td><td>修改文件权限</td><td><code>chmod 755 run.sh</code></td></tr>
-                <tr><td><code>ps / top</code></td><td>查看进程与资源占用</td><td><code>top</code></td></tr>
-                <tr><td><code>systemctl</code></td><td>管理系统服务</td><td><code>systemctl status nginx</code></td></tr>
+                <tr><td><code>pwd</code></td><td>显示当前所在目录的完整路径</td><td><code>pwd</code></td></tr>
+                <tr><td><code>ls</code></td><td>列出目录内容与文件权限</td><td><code>ls -l /home</code></td></tr>
+                <tr><td><code>cd</code></td><td>切换当前工作目录</td><td><code>cd /var/log</code></td></tr>
+                <tr><td><code>mkdir</code></td><td>新建目录（加 <code>-p</code> 递归创建）</td><td><code>mkdir -p web/css</code></td></tr>
+                <tr><td><code>cp / mv</code></td><td>复制 / 移动或重命名文件</td><td><code>cp a.txt b.txt</code></td></tr>
+                <tr><td><code>cat</code></td><td>查看文本文件内容</td><td><code>cat /etc/os-release</code></td></tr>
+                <tr><td><code>chmod</code></td><td>修改文件读写执行权限</td><td><code>chmod 755 run.sh</code></td></tr>
+                <tr><td><code>ps / top</code></td><td>查看系统进程与 CPU/内存资源占用</td><td><code>top</code></td></tr>
+                <tr><td><code>systemctl</code></td><td>启动、停止或查询系统服务状态</td><td><code>systemctl status nginx</code></td></tr>
               </tbody>
             </table>
           </div>
         </article>
 
-        <article class="panel reveal">
-          <h2 class="panel-title">动手练习：搭一个网站目录</h2>
-          <p>下面这几行命令，创建了和本网站相同的文件夹结构：</p>
-<div class="code"><span class="c"># 新建网站目录并进入</span>
+        <article class="card-base fuwari-card reveal">
+          <h2 class="section-heading">动手练习：搭一个网站目录</h2>
+          <p>下面这几行命令，可以在 Linux 终端里一键搭出和本网站相同的清晰静态目录结构：</p>
+
+          <div class="expressive-code">
+            <div class="ec-topbar">
+              <span class="ec-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ec-lang mono">bash · terminal</span>
+              <button type="button" class="ec-copy" data-copy="mkdir -p mysite/css mysite/js mysite/images && cd mysite && touch index.html && ls -l">复制命令</button>
+            </div>
+            <pre class="code"><span class="c"># 新建网站目录并进入</span>
 <span class="p">$ </span><span class="k">mkdir</span> -p mysite/css mysite/js mysite/images
 <span class="p">$ </span><span class="k">cd</span> mysite
-<span class="c"># 创建首页文件</span>
+<span class="c"># 创建首页文件并查看结构</span>
 <span class="p">$ </span><span class="k">touch</span> index.html
 <span class="p">$ </span><span class="k">ls</span> -l
-<span class="s">drwxr-xr-x  css  images  js  index.html</span></div>
-          <p class="note"><b>小提醒：</b><span class="mono">rm -rf</span> 会直接删除文件且无法恢复，使用前一定要确认路径！更多资料可访问 <a href="https://www.linux.org" target="_blank" rel="noopener noreferrer">Linux.org ↗</a>。</p>
+<span class="s">drwxr-xr-x  css  images  js  index.html</span></pre>
+          </div>
+
+          <div class="admonition admonition-important">
+            <p class="admonition-title">⚠️ 安全操作提醒</p>
+            <p><span class="mono">rm -rf</span> 会直接强制删除文件与目录且无法进入回收站恢复，执行前务必使用 <span class="mono">pwd</span> 和 <span class="mono">ls</span> 仔细确认路径！更多开源资料可访问 <a href="https://www.linux.org" target="_blank" rel="noopener noreferrer">Linux.org ↗</a>。</p>
+          </div>
         </article>
 
-        <nav class="pager" aria-label="页面翻页">
-          <span class="prev placeholder"></span>
+        <nav class="fuwari-pager" aria-label="笔记翻页">
+          <span class="prev placeholder" aria-hidden="true"></span>
           <a class="home" href="../major.html"><small>BACK</small><strong>返回 我的专业</strong></a>
-          <a class="next" href="network.html"><small>下一页 →</small><strong>计算机网络</strong></a>
+          <a class="next" href="network.html"><small>下一篇 →</small><strong>计算机网络</strong></a>
         </nav>
-      </div>
-    </section>
-  </main>
+      </main>
+    </div>
+  </div>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="../../index.html" class="brand">
-            <span class="brand-logo">Z</span>
-            <span>郑耿胜<small>Zheng Gengsheng</small></span>
-          </a>
-          <p style="margin-top:16px">向云而行，向上生长。<br />清远职业技术学院 · 信息技术与创意设计学院<br />2025级云计算技术应用2班 · 学号 <span class="mono">25510206030245</span></p>
-        </div>
-        <div>
-          <h4>站点导航</h4>
-          <ul>
-          <li><a href="../../index.html">首页</a></li>
-          <li><a href="../../pages/about.html">关于我</a></li>
-          <li><a href="../../pages/school.html">我的学校</a></li>
-          <li><a href="../../pages/major.html">我的专业</a></li>
-          <li><a href="../../pages/gallery.html">校园影像</a></li>
-          <li><a href="../../pages/plan.html">成长规划</a></li>
-          <li><a href="../../pages/contact.html">联系我</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>相关链接</h4>
-          <ul>
-            <li><a href="https://www.qypt.com.cn" target="_blank" rel="noopener noreferrer">清远职业技术学院官网 ↗</a></li>
-            <li><a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a></li>
-            <li><a href="../../pages/major.html">云计算学习笔记</a></li>
-            <li><a href="mailto:3437542556@qq.com">邮箱：3437542556@qq.com</a></li>
-            <li><a href="../../pages/contact.html">微信：ill-person</a></li>
-          </ul>
-        </div>
+  <footer class="fuwari-footer">
+    <div class="card-base fuwari-footer-inner">
+      <p><strong class="mono">25510206030245</strong> · 郑耿胜（Zheng Gengsheng）· 清远职业技术学院 · 信息创意设计学院（信息技术与创意设计学院）· 云计算2班（2025级云计算技术应用2班）</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem 0.9rem;">
+        <a href="../../index.html">首页</a>
+        <a href="../about.html">关于我</a>
+        <a href="../school.html">我的学校</a>
+        <a href="../major.html">我的专业</a>
+        <a href="../gallery.html">动漫与光影</a>
+        <a href="../plan.html">成长规划</a>
+        <a href="../game.html">云端小游戏</a>
+        <a href="../contact.html">联系我</a>
+        <a href="https://www.qypt.com.cn" target="_blank" rel="noopener noreferrer">清远职院官网 ↗</a>
+        <a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
-      <div class="footer-bottom">
-        <span>© <span id="year">2025</span> 郑耿胜 · 个人网站作品</span>
-        <span>Designed &amp; Built by 郑耿胜 · 纯 HTML / CSS / JavaScript</span>
-      </div>
+      <p>© <span id="year">2025</span> 站点 <span class="mono">25510206030245</span> · 郑耿胜个人网站作品 · Pure HTML5 / CSS3 OKLCH / Vanilla JS</p>
     </div>
   </footer>
 
-  <button class="to-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button class="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <div class="lightbox" aria-hidden="true" role="dialog" aria-label="图片预览">
     <button class="lb-close" type="button" aria-label="关闭预览">✕</button>
     <figure>
-      <img src="../../images/school.jpg" alt="" />
+      <img src="../../images/campussun.png" alt="" />
       <figcaption></figcaption>
     </figure>
   </div>

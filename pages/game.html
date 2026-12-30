@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="..">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="云端漫游：数据包守护者 HTML5 Canvas 休闲小游戏与云计算 Web 前端趣味快问快答 —— 站点 25510206030245 郑耿胜。" />
+  <meta name="author" content="郑耿胜" />
+  <meta name="application-name" content="25510206030245" />
+  <meta name="theme-color" content="#eef3fb" />
+  <title>云端小游戏 · 25510206030245 · 郑耿胜的云端小站</title>
+  <link rel="icon" type="image/png" href="../images/crest.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        if (localStorage.getItem("fuwari-theme") === "dark") d.classList.add("dark");
+        var h = localStorage.getItem("fuwari-hue");
+        if (h !== null && !isNaN(Number(h))) d.style.setProperty("--hue", String(Number(h)));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body class="is-sub">
+  <header id="top-row">
+    <div id="navbar" class="card-base nav-shell onload-animation">
+      <a href="../index.html" class="nav-brand btn-plain scale-animation" aria-label="返回首页">
+        <span class="brand-home-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7H7z"/></svg>
+        </span>
+        <span>
+          <b class="brand-id mono">25510206030245</b>
+          <small class="brand-sub">郑耿胜 · 云计算2班</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="../index.html" class="btn-plain scale-animation">首页</a>
+        <a href="about.html" class="btn-plain scale-animation">关于我</a>
+        <a href="school.html" class="btn-plain scale-animation">我的学校</a>
+        <a href="major.html" class="btn-plain scale-animation">我的专业</a>
+        <a href="gallery.html" class="btn-plain scale-animation">动漫与光影</a>
+        <a href="plan.html" class="btn-plain scale-animation">成长规划</a>
+        <a href="game.html" class="btn-plain scale-animation active" aria-current="page">云端小游戏</a>
+        <a href="contact.html" class="btn-plain scale-animation">联系我</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="search-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="站内搜索" aria-expanded="false" aria-controls="search-panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button id="display-settings-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="主题色彩设置" aria-expanded="false" aria-controls="display-setting">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="9.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="14" r="1.2" fill="currentColor"/><path d="M14.5 14.5c1.5 0 2.5 1 2.5 2.2"/></svg>
+        </button>
+        <button id="scheme-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="切换浅色与深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button id="nav-menu-switch" class="icon-btn menu-btn btn-plain scale-animation" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="display-setting" class="float-panel float-panel-closed" role="dialog" aria-label="Fuwari 主题色与动效设置">
+      <div class="ds-head">
+        <span>主题色彩 · OKLCH</span>
+        <button id="hue-reset" class="ds-reset" type="button" title="重置为默认晴空蓝 (250)" aria-label="重置主题色">↺</button>
+        <span id="hueValue" class="ds-badge mono">250</span>
+      </div>
+      <input id="colorSlider" type="range" min="0" max="360" step="5" value="250" aria-label="调整 OKLCH 主题色相" />
+      <div class="ds-presets" aria-label="主题色快捷预设">
+        <button type="button" class="chip btn-regular" data-hue="250">晴空蓝</button>
+        <button type="button" class="chip btn-regular" data-hue="345">樱花粉</button>
+        <button type="button" class="chip btn-regular" data-hue="175">薄荷青</button>
+        <button type="button" class="chip btn-regular" data-hue="285">星云紫</button>
+        <button type="button" class="chip btn-regular" data-hue="35">暮光橙</button>
+      </div>
+      <label class="ds-toggle-row" for="particles-toggle">
+        <span>晴空光尘与花瓣动效</span>
+        <input id="particles-toggle" type="checkbox" checked />
+      </label>
+    </div>
+
+    <div id="search-panel" class="float-panel float-panel-closed" role="dialog" aria-label="站内快速检索">
+      <input id="search-input" type="search" placeholder="搜索 Linux、Docker、游戏、成长规划..." autocomplete="off" aria-label="输入关键词搜索全站" />
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <section id="banner-wrapper" aria-label="页面横幅">
+    <img id="banner-img" src="../images/bannersub.png" alt="晴空玻璃书廊与云海横幅插画" />
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+    <div class="banner-overlay">
+      <div class="banner-inner onload-animation">
+        <nav class="breadcrumb" aria-label="当前位置">
+          <a href="../index.html">首页</a>
+          <span class="sep">/</span>
+          <span aria-current="page">云端小游戏</span>
+        </nav>
+        <h1 class="banner-title">云端漫游 · 互动游乐场</h1>
+        <p class="banner-sub">Cloud Packet Catcher &amp; Tech Quiz · 驾驭晴空云艇接住数据包，检验你的云计算知识！</p>
+      </div>
+    </div>
+    <span id="banner-credit">Fuwari Sky · 站点 25510206030245</span>
+  </section>
+
+  <div id="main-grid-wrapper">
+    <div id="main-grid">
+      <aside id="sidebar" aria-label="侧边信息栏">
+        <div class="card-base profile-card onload-animation">
+          <a href="about.html" class="profile-emblem-wrap" aria-label="查看站长郑耿胜简介">
+            <img class="profile-avatar" src="../images/crest.png" alt="站点 25510206030245 云计算几何徽章（非人物形象）" />
+          </a>
+          <div class="profile-name">郑耿胜</div>
+          <div class="profile-bar" aria-hidden="true"></div>
+          <p class="profile-bio">向云而行，向上生长。</p>
+          <dl class="profile-meta">
+            <div><dt>学号</dt><dd class="mono">25510206030245</dd></div>
+            <div><dt>学校</dt><dd>清远职业技术学院</dd></div>
+            <div><dt>学院</dt><dd>信息创意设计学院</dd></div>
+            <div><dt>班级</dt><dd>云计算2班</dd></div>
+          </dl>
+          <div class="profile-stats" aria-label="站点结构统计">
+            <div><strong>3 层</strong><span>页面深度</span></div>
+            <div><strong>10 页</strong><span>子页内容</span></div>
+            <div><strong>1 款</strong><span>云端游戏</span></div>
+          </div>
+          <div class="profile-links">
+            <a href="major.html" class="btn-regular scale-animation">📘 笔记</a>
+            <a href="contact.html" class="btn-regular scale-animation">💬 联系</a>
+            <a href="https://github.com/johndoe2026310-eng/my_page" class="btn-regular scale-animation" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div id="sidebar-sticky">
+          <section class="card-base widget-card onload-animation" aria-label="站点分类">
+            <h2 class="widget-title">站点分类</h2>
+            <ul class="cat-list">
+              <li><a href="about.html" class="btn-plain"><span>校园与个人</span><span class="badge-count">3</span></a></li>
+              <li><a href="major.html" class="btn-plain"><span>云计算笔记</span><span class="badge-count">4</span></a></li>
+              <li><a href="gallery.html" class="btn-plain"><span>光影与规划</span><span class="badge-count">2</span></a></li>
+              <li><a href="game.html" class="btn-plain"><span>互动与游戏</span><span class="badge-count">2</span></a></li>
+            </ul>
+          </section>
+
+          <section class="card-base widget-card mascot-widget onload-animation" id="mascot-widget" aria-label="站点导览精灵插画">
+            <div class="mascot-head">
+              <h2 class="widget-title">云端导览精灵</h2>
+              <span class="mascot-tag">站点插画</span>
+            </div>
+            <div class="mascot-stage">
+              <img class="mascot-img" src="../images/animeguide.png" alt="云端导览精灵站点插画（非站长本人形象）" loading="lazy" />
+            </div>
+            <p class="mascot-caption">云端导览精灵 · 站点插画（非站长本人形象）</p>
+            <p id="mascot-bubble" class="mascot-bubble">听说接住 🐳 Docker 容器会激活 5 秒强力磁吸和连击加成！试着冲上 800 分解锁「云端架构师」称号吧～</p>
+            <button id="mascot-next" class="mascot-btn btn-regular" type="button">换一条小贴士 ✦</button>
+          </section>
+
+          <section class="card-base widget-card onload-animation" aria-label="技能标签云">
+            <h2 class="widget-title">技能标签</h2>
+            <div class="tag-cloud">
+              <a href="study/linux.html" class="tag-pill btn-regular">Linux</a>
+              <a href="study/network.html" class="tag-pill btn-regular">TCP/IP</a>
+              <a href="study/cloud.html" class="tag-pill btn-regular">Docker</a>
+              <a href="study/cloud.html" class="tag-pill btn-regular">云计算</a>
+              <a href="major.html" class="tag-pill btn-regular">Python</a>
+              <a href="major.html" class="tag-pill btn-regular">MySQL</a>
+              <a href="gallery.html" class="tag-pill btn-regular">OKLCH</a>
+              <a href="game.html" class="tag-pill btn-regular">Canvas</a>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <main id="content-wrapper">
+        <section class="card-base fuwari-card game-shell reveal" aria-label="云端漫游小游戏">
+          <h2 class="section-heading">🎮 云端漫游：数据包守护者 (Cloud Packet Catcher)</h2>
+          <p class="muted">纯原生 HTML5 Canvas 制作，100% 离线畅玩且自动适配浅色晴空 / 深色星夜主题与实时 OKLCH 主题色！操作 <strong>Sky Cloud Pod 云端飞艇</strong>，收集正向云计算节点、躲避 404 Bug 与 DDoS 风暴。</p>
+
+          <div class="game-hud" aria-label="实时游戏状态栏">
+            <div class="hud-pill"><span>当前得分</span><strong id="hud-score" class="mono">0</strong></div>
+            <div class="hud-pill"><span>历史最高</span><strong id="hud-best" class="mono">0</strong></div>
+            <div class="hud-pill"><span>连击倍率</span><strong id="hud-combo" class="mono">x1</strong></div>
+            <div class="hud-pill"><span>飞艇生命</span><strong id="hud-lives">♥♥♥</strong></div>
+            <div class="hud-pill"><span>星光护盾</span><strong id="hud-shield">无</strong></div>
+            <div class="hud-pill"><span>云端称号</span><strong id="hud-rank">大一萌新</strong></div>
+          </div>
+
+          <div class="game-canvas-wrap">
+            <canvas id="cloudGameCanvas" width="760" height="440" role="img" aria-label="云端漫游：数据包守护者交互画布"></canvas>
+          </div>
+
+          <div class="game-controls">
+            <div class="diff-group" role="group" aria-label="选择游戏难度">
+              <button type="button" class="btn-regular" data-diff="easy" aria-pressed="false">休闲漫游</button>
+              <button type="button" class="btn-regular active" data-diff="normal" aria-pressed="true">标准实训</button>
+              <button type="button" class="btn-regular" data-diff="storm" aria-pressed="false">高并发风暴</button>
+            </div>
+            <div class="diff-group">
+              <button id="game-start-btn" type="button" class="btn-primary">开始漫游 ▶</button>
+              <button id="game-pause-btn" type="button" class="btn-regular" disabled>暂停 (Space)</button>
+              <button id="game-restart-btn" type="button" class="btn-regular">重新开始 ↺</button>
+              <button id="game-sfx-btn" type="button" class="btn-regular" aria-pressed="true">音效：开 🔊</button>
+            </div>
+          </div>
+
+          <div class="admonition admonition-tip">
+            <p class="admonition-title">🕹 玩法指南与道具图鉴</p>
+            <p><strong>操作方式：</strong>支持 <strong>鼠标移动</strong>、<strong>手机触屏拖拽</strong> 以及 <strong>键盘 ← / → 或 A / D</strong> 控制云艇，<span class="mono">Space</span> 键随时暂停/继续。</p>
+            <ul class="tags" style="margin-top: 0.65rem;">
+              <li>☁️ 云节点：+10 分</li>
+              <li>🐧 Linux 内核：+15 分</li>
+              <li>🐳 Docker 容器：+25 分 + 5s 磁吸连击光环</li>
+              <li>✨ 星光护盾：抵挡 1 次 Bug（上限 2 层）</li>
+              <li>🐛 404 Bug / DDoS：危险！扣除 1 点生命</li>
+            </ul>
+            <p style="margin-top: 0.6rem;"><strong>称号晋升：</strong>大一萌新（0+） → Linux 熟手（150+） → 容器达人（400+） → 云端架构师（800+）。</p>
+          </div>
+        </section>
+
+        <section class="card-base fuwari-card quiz-box reveal" id="cloud-quiz" aria-label="云计算与前端知识快问快答">
+          <div class="quiz-head">
+            <h2 class="section-heading" style="margin-bottom: 0;">⚡ 云计算 &amp; Web 前端趣味快问快答</h2>
+            <div class="diff-group">
+              <span id="quiz-score" class="ds-badge mono">进度 0 / 5 · 答对 0 题</span>
+              <button id="quiz-reset-btn" type="button" class="btn-regular">重新挑战 ↺</button>
+            </div>
+          </div>
+          <p class="muted">玩完小游戏，顺手挑战 5 道涵盖 Linux、TCP/IP、Docker、HTML5 OKLCH 与云服务模型的快问快答，点击选项即时揭晓专业解析！</p>
+
+          <div id="quiz-list" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
+          <div id="quiz-summary" class="admonition admonition-tip" hidden></div>
+        </section>
+
+        <nav class="fuwari-pager" aria-label="页面翻页">
+          <a class="prev" href="plan.html"><small>← 上一页</small><strong>成长规划</strong></a>
+          <a class="home" href="../index.html"><small>HOME</small><strong>返回首页</strong></a>
+          <a class="next" href="contact.html"><small>下一页 →</small><strong>联系我</strong></a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <footer class="fuwari-footer">
+    <div class="card-base fuwari-footer-inner">
+      <p><strong class="mono">25510206030245</strong> · 郑耿胜（Zheng Gengsheng）· 清远职业技术学院 · 信息创意设计学院（信息技术与创意设计学院）· 云计算2班（2025级云计算技术应用2班）</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem 0.9rem;">
+        <a href="../index.html">首页</a>
+        <a href="about.html">关于我</a>
+        <a href="school.html">我的学校</a>
+        <a href="major.html">我的专业</a>
+        <a href="gallery.html">动漫与光影</a>
+        <a href="plan.html">成长规划</a>
+        <a href="game.html">云端小游戏</a>
+        <a href="contact.html">联系我</a>
+        <a href="https://www.qypt.com.cn" target="_blank" rel="noopener noreferrer">清远职院官网 ↗</a>
+        <a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <p>© <span id="year">2025</span> 站点 <span class="mono">25510206030245</span> · 郑耿胜个人网站作品 · Pure HTML5 / CSS3 OKLCH / Vanilla JS</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="lightbox" aria-hidden="true" role="dialog" aria-label="图片预览">
+    <button class="lb-close" type="button" aria-label="关闭预览">✕</button>
+    <figure>
+      <img src="../images/campussun.png" alt="" />
+      <figcaption></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/game.js"></script>
+</body>
+
+</html>

@@ -1,153 +1,287 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root="../..">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="郑耿胜的云平台与容器学习笔记。" />
+  <meta name="description" content="郑耿胜的云平台与容器学习笔记：IaaS/PaaS/SaaS 模式、虚拟机与 Docker 容器对比及 Nginx 容器实战 —— 站点 25510206030245。" />
   <meta name="author" content="郑耿胜" />
-  <meta name="theme-color" content="#0a0d22" />
-  <title>云平台与容器 · 学习笔记 · 25510206030245 · 郑耿胜的个人网站</title>
-  <link rel="icon" type="image/jpeg" href="../../images/avatar.jpg" />
+  <meta name="application-name" content="25510206030245" />
+  <meta name="theme-color" content="#eef3fb" />
+  <title>云平台与容器 · 学习笔记 · 25510206030245 · 郑耿胜的云端小站</title>
+  <link rel="icon" type="image/png" href="../../images/crest.png" />
   <link rel="stylesheet" href="../../css/style.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        if (localStorage.getItem("fuwari-theme") === "dark") d.classList.add("dark");
+        var h = localStorage.getItem("fuwari-hue");
+        if (h !== null && !isNaN(Number(h))) d.style.setProperty("--hue", String(Number(h)));
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
-<body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="../../index.html" class="brand" aria-label="返回首页">
-        <span class="brand-logo">Z</span>
-        <span>郑耿胜<small>25510206030245</small></span>
+<body class="is-sub">
+  <header id="top-row">
+    <div id="navbar" class="card-base nav-shell onload-animation">
+      <a href="../../index.html" class="nav-brand btn-plain scale-animation" aria-label="返回首页">
+        <span class="brand-home-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7H7z"/></svg>
+        </span>
+        <span>
+          <b class="brand-id mono">25510206030245</b>
+          <small class="brand-sub">郑耿胜 · 云计算2班</small>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="../../index.html">首页</a>
-        <a href="../../pages/about.html">关于我</a>
-        <a href="../../pages/school.html">我的学校</a>
-        <a href="../../pages/major.html" class="active" aria-current="page">我的专业</a>
-        <a href="../../pages/gallery.html">校园影像</a>
-        <a href="../../pages/plan.html">成长规划</a>
-        <a href="../../pages/contact.html">联系我</a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="../../index.html" class="btn-plain scale-animation">首页</a>
+        <a href="../about.html" class="btn-plain scale-animation">关于我</a>
+        <a href="../school.html" class="btn-plain scale-animation">我的学校</a>
+        <a href="../major.html" class="btn-plain scale-animation active" aria-current="page">我的专业</a>
+        <a href="../gallery.html" class="btn-plain scale-animation">动漫与光影</a>
+        <a href="../plan.html" class="btn-plain scale-animation">成长规划</a>
+        <a href="../game.html" class="btn-plain scale-animation">云端小游戏</a>
+        <a href="../contact.html" class="btn-plain scale-animation">联系我</a>
       </nav>
-      <button class="menu-btn" type="button" aria-label="展开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+
+      <div class="nav-actions">
+        <button id="search-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="站内搜索" aria-expanded="false" aria-controls="search-panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button id="display-settings-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="主题色彩设置" aria-expanded="false" aria-controls="display-setting">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="9.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="14" r="1.2" fill="currentColor"/><path d="M14.5 14.5c1.5 0 2.5 1 2.5 2.2"/></svg>
+        </button>
+        <button id="scheme-switch" class="icon-btn btn-plain scale-animation" type="button" aria-label="切换浅色与深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button id="nav-menu-switch" class="icon-btn menu-btn btn-plain scale-animation" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="display-setting" class="float-panel float-panel-closed" role="dialog" aria-label="Fuwari 主题色与动效设置">
+      <div class="ds-head">
+        <span>主题色彩 · OKLCH</span>
+        <button id="hue-reset" class="ds-reset" type="button" title="重置为默认晴空蓝 (250)" aria-label="重置主题色">↺</button>
+        <span id="hueValue" class="ds-badge mono">250</span>
+      </div>
+      <input id="colorSlider" type="range" min="0" max="360" step="5" value="250" aria-label="调整 OKLCH 主题色相" />
+      <div class="ds-presets" aria-label="主题色快捷预设">
+        <button type="button" class="chip btn-regular" data-hue="250">晴空蓝</button>
+        <button type="button" class="chip btn-regular" data-hue="345">樱花粉</button>
+        <button type="button" class="chip btn-regular" data-hue="175">薄荷青</button>
+        <button type="button" class="chip btn-regular" data-hue="285">星云紫</button>
+        <button type="button" class="chip btn-regular" data-hue="35">暮光橙</button>
+      </div>
+      <label class="ds-toggle-row" for="particles-toggle">
+        <span>晴空光尘与花瓣动效</span>
+        <input id="particles-toggle" type="checkbox" checked />
+      </label>
+    </div>
+
+    <div id="search-panel" class="float-panel float-panel-closed" role="dialog" aria-label="站内快速检索">
+      <input id="search-input" type="search" placeholder="搜索 Linux、Docker、游戏、成长规划..." autocomplete="off" aria-label="输入关键词搜索全站" />
+      <div id="search-results" class="search-results" aria-live="polite"></div>
     </div>
   </header>
-  <main>
-    <section class="page-hero">
-      <div class="page-hero-bg"><img src="../../images/campus-night.jpg" alt="" /></div>
-      <div class="container">
-        <nav class="breadcrumb reveal" aria-label="当前位置">
+
+  <section id="banner-wrapper" aria-label="页面横幅">
+    <img id="banner-img" src="../../images/bannersub.png" alt="晴空玻璃书廊与云海横幅插画" />
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+    <div class="banner-overlay">
+      <div class="banner-inner onload-animation">
+        <nav class="breadcrumb" aria-label="当前位置">
           <a href="../../index.html">首页</a>
           <span class="sep">/</span>
           <a href="../major.html">我的专业</a>
           <span class="sep">/</span>
           <span aria-current="page">云平台与容器</span>
         </nav>
-        <h1 class="page-title reveal d1">云平台与容器<span class="en">Cloud &amp; Containers</span></h1>
-        <p class="page-intro reveal d2">IaaS、PaaS、SaaS，虚拟化与 Docker——真正走进云的世界。</p>
+        <h1 class="banner-title">云平台与容器</h1>
+        <p class="banner-sub">Cloud &amp; Containers · IaaS、PaaS、SaaS 与 Docker 容器化实战</p>
       </div>
-    </section>
+    </div>
+    <span id="banner-credit">Fuwari Sky · Layer 3 Note</span>
+  </section>
 
-    <section class="section">
-      <div class="container narrow">
-        <article class="panel reveal">
-          <h2 class="panel-title">云服务的三种模式</h2>
-          <p>可以用“吃披萨”来理解：自己买食材在家做、买半成品回家烤、直接去店里吃——你负责的事情越来越少。</p>
-          <div class="table-wrap" style="margin-top:16px">
+  <div id="main-grid-wrapper">
+    <div id="main-grid">
+      <aside id="sidebar" aria-label="侧边信息栏">
+        <div class="card-base profile-card onload-animation">
+          <a href="../about.html" class="profile-emblem-wrap" aria-label="查看站长郑耿胜简介">
+            <img class="profile-avatar" src="../../images/crest.png" alt="站点 25510206030245 云计算几何徽章（非人物形象）" />
+          </a>
+          <div class="profile-name">郑耿胜</div>
+          <div class="profile-bar" aria-hidden="true"></div>
+          <p class="profile-bio">向云而行，向上生长。</p>
+          <dl class="profile-meta">
+            <div><dt>学号</dt><dd class="mono">25510206030245</dd></div>
+            <div><dt>学校</dt><dd>清远职业技术学院</dd></div>
+            <div><dt>学院</dt><dd>信息创意设计学院</dd></div>
+            <div><dt>班级</dt><dd>云计算2班</dd></div>
+          </dl>
+          <div class="profile-stats" aria-label="站点结构统计">
+            <div><strong>3 层</strong><span>页面深度</span></div>
+            <div><strong>10 页</strong><span>子页内容</span></div>
+            <div><strong>1 款</strong><span>云端游戏</span></div>
+          </div>
+          <div class="profile-links">
+            <a href="../game.html" class="btn-regular scale-animation">🎮 游戏</a>
+            <a href="../contact.html" class="btn-regular scale-animation">💬 联系</a>
+            <a href="https://github.com/johndoe2026310-eng/my_page" class="btn-regular scale-animation" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div id="sidebar-sticky">
+          <section class="card-base widget-card onload-animation" aria-label="站点分类">
+            <h2 class="widget-title">站点分类</h2>
+            <ul class="cat-list">
+              <li><a href="../about.html" class="btn-plain"><span>校园与个人</span><span class="badge-count">3</span></a></li>
+              <li><a href="../major.html" class="btn-plain"><span>云计算笔记</span><span class="badge-count">4</span></a></li>
+              <li><a href="../gallery.html" class="btn-plain"><span>光影与规划</span><span class="badge-count">2</span></a></li>
+              <li><a href="../game.html" class="btn-plain"><span>互动与游戏</span><span class="badge-count">2</span></a></li>
+            </ul>
+          </section>
+
+          <section class="card-base widget-card mascot-widget onload-animation" id="mascot-widget" aria-label="站点导览精灵插画">
+            <div class="mascot-head">
+              <h2 class="widget-title">云端导览精灵</h2>
+              <span class="mascot-tag">站点插画</span>
+            </div>
+            <div class="mascot-stage">
+              <img class="mascot-img" src="../../images/animeguide.png" alt="云端导览精灵站点插画（非站长本人形象）" loading="lazy" />
+            </div>
+            <p class="mascot-caption">云端导览精灵 · 站点插画（非站长本人形象）</p>
+            <p id="mascot-bubble" class="mascot-bubble">学会了 Docker 之后，别忘了去「云端小游戏」接住 🐳 容器并挑战 5 道知识快问快答！</p>
+            <button id="mascot-next" class="mascot-btn btn-regular" type="button">换一条小贴士 ✦</button>
+          </section>
+
+          <section class="card-base widget-card onload-animation" aria-label="技能标签云">
+            <h2 class="widget-title">技能标签</h2>
+            <div class="tag-cloud">
+              <a href="linux.html" class="tag-pill btn-regular">Linux</a>
+              <a href="network.html" class="tag-pill btn-regular">TCP/IP</a>
+              <a href="cloud.html" class="tag-pill btn-regular">Docker</a>
+              <a href="cloud.html" class="tag-pill btn-regular">云计算</a>
+              <a href="../major.html" class="tag-pill btn-regular">Python</a>
+              <a href="../major.html" class="tag-pill btn-regular">MySQL</a>
+              <a href="../gallery.html" class="tag-pill btn-regular">OKLCH</a>
+              <a href="../game.html" class="tag-pill btn-regular">Canvas</a>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <main id="content-wrapper">
+        <article class="card-base fuwari-card reveal">
+          <h2 class="section-heading">云服务的三种模式</h2>
+          <p>可以用“吃披萨”来形象理解：自己买面粉芝士在家做、买半成品披萨回家烤、直接去披萨店点餐开吃——你负责的底层运维事务越来越少，聚焦业务的速度越来越快。</p>
+          <div class="table-wrap" style="margin-top: 1rem;">
             <table class="info-table">
-              <thead><tr><th>模式</th><th>云厂商提供</th><th>生活中的例子</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>服务模式</th>
+                  <th>云厂商提供</th>
+                  <th>生活中的常见例子</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td><code>IaaS</code></td><td>服务器、存储、网络等基础设施</td><td>租一台云服务器，自己装系统和软件</td></tr>
-                <tr><td><code>PaaS</code></td><td>运行环境与开发平台</td><td>把代码上传，平台帮你运行（如 GitHub Pages）</td></tr>
-                <tr><td><code>SaaS</code></td><td>直接可用的软件</td><td>在线文档、网盘、邮箱</td></tr>
+                <tr><td><code>IaaS</code></td><td>云服务器、云硬盘、VPC 网络等基础设施</td><td>租用一台云服务器，自己安装系统与运行环境</td></tr>
+                <tr><td><code>PaaS</code></td><td>应用运行环境与托管部署平台</td><td>推送代码即可自动发布运行（如 GitHub Pages）</td></tr>
+                <tr><td><code>SaaS</code></td><td>开箱即用的完整在线软件</td><td>在线协同文档、云网盘、企业邮箱</td></tr>
               </tbody>
             </table>
           </div>
         </article>
 
-        <article class="panel reveal">
-          <h2 class="panel-title">虚拟机 vs 容器</h2>
+        <article class="card-base fuwari-card reveal">
+          <h2 class="section-heading">虚拟机 vs 容器（Docker）</h2>
           <div class="table-wrap">
             <table class="info-table">
-              <thead><tr><th>对比项</th><th>虚拟机</th><th>容器（Docker）</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>对比维度</th>
+                  <th>传统虚拟机（VM）</th>
+                  <th>容器（Docker）</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><th>隔离方式</th><td>虚拟完整硬件 + 操作系统</td><td>共享宿主机内核</td></tr>
-                <tr><th>启动速度</th><td>分钟级</td><td>秒级</td></tr>
-                <tr><th>体积大小</th><td>GB 级</td><td>MB 级</td></tr>
-                <tr><th>适用场景</th><td>需要完整系统的环境</td><td>微服务、快速部署</td></tr>
+                <tr><th>隔离方式</th><td>通过 Hypervisor 虚拟完整硬件 + 独立操作系统</td><td>共享宿主机 Linux 内核，进程级轻量隔离</td></tr>
+                <tr><th>启动速度</th><td>分钟级</td><td><strong>秒级甚至毫秒级</strong></td></tr>
+                <tr><th>镜像体积</th><td>GB 级</td><td><strong>MB 级</strong></td></tr>
+                <tr><th>典型场景</th><td>需要完整内核或多系统环境</td><td>微服务架构、快速弹性扩缩容与自动化部署</td></tr>
               </tbody>
             </table>
           </div>
         </article>
 
-        <article class="panel reveal">
-          <h2 class="panel-title">用 Docker 一键运行网站</h2>
-          <p>只需要几行命令，就能用 Nginx 容器把这个个人网站跑起来：</p>
-<div class="code"><span class="c"># 拉取 Nginx 镜像</span>
+        <article class="card-base fuwari-card reveal">
+          <h2 class="section-heading">用 Docker 一键运行网站</h2>
+          <p>只需三行简洁命令，就能拉取官方 Nginx 镜像，把当前个人网站目录挂载进容器并映射到本地 <span class="mono">8080</span> 端口运行：</p>
+
+          <div class="expressive-code">
+            <div class="ec-topbar">
+              <span class="ec-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ec-lang mono">bash · docker</span>
+              <button type="button" class="ec-copy" data-copy="docker pull nginx && docker run -d -p 8080:80 -v $(pwd):/usr/share/nginx/html nginx && docker ps">复制命令</button>
+            </div>
+            <pre class="code"><span class="c"># 1. 拉取官方 Nginx 轻量镜像</span>
 <span class="p">$ </span><span class="k">docker</span> pull nginx
-<span class="c"># 把网站目录挂载进容器，映射到 8080 端口</span>
+<span class="c"># 2. 把本网站目录挂载进容器，并映射到宿主机 8080 端口</span>
 <span class="p">$ </span><span class="k">docker</span> run -d -p 8080:80 -v $(pwd):/usr/share/nginx/html nginx
-<span class="c"># 查看正在运行的容器</span>
+<span class="c"># 3. 查看正在运行的容器列表</span>
 <span class="p">$ </span><span class="k">docker</span> ps
-<span class="s">CONTAINER ID   IMAGE   PORTS                  STATUS</span></div>
-          <p class="note"><b>延伸与彩蛋：</b>想了解容器技术可访问 <a href="https://www.docker.com" target="_blank" rel="noopener noreferrer"><b>Docker 官网</b> ↗</a>；这个网站的代码托管在 <a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer"><b>本站 GitHub 仓库</b> ↗</a>，它本身就是一次小小的“上云”实践。</p>
+<span class="s">CONTAINER ID   IMAGE   PORTS                  STATUS</span></pre>
+          </div>
+
+          <div class="admonition admonition-note">
+            <p class="admonition-title">🐳 延伸阅读与上云实践</p>
+            <p>想深入学习容器生态可访问 <a href="https://www.docker.com" target="_blank" rel="noopener noreferrer"><strong>Docker 官网</strong> ↗</a>；本站源码托管于 <a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer"><strong>本站 GitHub 仓库</strong> ↗</a>，它本身就是一次贴近真实的“上云”实践！</p>
+          </div>
         </article>
 
-        <nav class="pager" aria-label="页面翻页">
-          <a class="prev" href="network.html"><small>← 上一页</small><strong>计算机网络</strong></a>
+        <nav class="fuwari-pager" aria-label="笔记翻页">
+          <a class="prev" href="network.html"><small>← 上一篇</small><strong>计算机网络</strong></a>
           <a class="home" href="../major.html"><small>BACK</small><strong>返回 我的专业</strong></a>
-          <span class="next placeholder"></span>
+          <span class="next placeholder" aria-hidden="true"></span>
         </nav>
-      </div>
-    </section>
-  </main>
+      </main>
+    </div>
+  </div>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="../../index.html" class="brand">
-            <span class="brand-logo">Z</span>
-            <span>郑耿胜<small>Zheng Gengsheng</small></span>
-          </a>
-          <p style="margin-top:16px">向云而行，向上生长。<br />清远职业技术学院 · 信息技术与创意设计学院<br />2025级云计算技术应用2班 · 学号 <span class="mono">25510206030245</span></p>
-        </div>
-        <div>
-          <h4>站点导航</h4>
-          <ul>
-          <li><a href="../../index.html">首页</a></li>
-          <li><a href="../../pages/about.html">关于我</a></li>
-          <li><a href="../../pages/school.html">我的学校</a></li>
-          <li><a href="../../pages/major.html">我的专业</a></li>
-          <li><a href="../../pages/gallery.html">校园影像</a></li>
-          <li><a href="../../pages/plan.html">成长规划</a></li>
-          <li><a href="../../pages/contact.html">联系我</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>相关链接</h4>
-          <ul>
-            <li><a href="https://www.qypt.com.cn" target="_blank" rel="noopener noreferrer">清远职业技术学院官网 ↗</a></li>
-            <li><a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a></li>
-            <li><a href="../../pages/major.html">云计算学习笔记</a></li>
-            <li><a href="mailto:3437542556@qq.com">邮箱：3437542556@qq.com</a></li>
-            <li><a href="../../pages/contact.html">微信：ill-person</a></li>
-          </ul>
-        </div>
+  <footer class="fuwari-footer">
+    <div class="card-base fuwari-footer-inner">
+      <p><strong class="mono">25510206030245</strong> · 郑耿胜（Zheng Gengsheng）· 清远职业技术学院 · 信息创意设计学院（信息技术与创意设计学院）· 云计算2班（2025级云计算技术应用2班）</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem 0.9rem;">
+        <a href="../../index.html">首页</a>
+        <a href="../about.html">关于我</a>
+        <a href="../school.html">我的学校</a>
+        <a href="../major.html">我的专业</a>
+        <a href="../gallery.html">动漫与光影</a>
+        <a href="../plan.html">成长规划</a>
+        <a href="../game.html">云端小游戏</a>
+        <a href="../contact.html">联系我</a>
+        <a href="https://www.qypt.com.cn" target="_blank" rel="noopener noreferrer">清远职院官网 ↗</a>
+        <a href="https://github.com/johndoe2026310-eng/my_page" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
-      <div class="footer-bottom">
-        <span>© <span id="year">2025</span> 郑耿胜 · 个人网站作品</span>
-        <span>Designed &amp; Built by 郑耿胜 · 纯 HTML / CSS / JavaScript</span>
-      </div>
+      <p>© <span id="year">2025</span> 站点 <span class="mono">25510206030245</span> · 郑耿胜个人网站作品 · Pure HTML5 / CSS3 OKLCH / Vanilla JS</p>
     </div>
   </footer>
 
-  <button class="to-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button class="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <div class="lightbox" aria-hidden="true" role="dialog" aria-label="图片预览">
     <button class="lb-close" type="button" aria-label="关闭预览">✕</button>
     <figure>
-      <img src="../../images/school.jpg" alt="" />
+      <img src="../../images/campussun.png" alt="" />
       <figcaption></figcaption>
     </figure>
   </div>
